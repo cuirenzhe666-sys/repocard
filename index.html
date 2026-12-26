@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoCard — GitHub 仓库名片生成器</title>
+  <meta name="description" content="把任意 GitHub 仓库变成一张精美名片（SVG / PNG）：6 套主题、语言配色、可选字段，一键下载或复制 Markdown 贴进 README。纯静态、零后端。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RepoCard — GitHub 仓库名片生成器">
+  <meta property="og:description" content="输入仓库地址，生成精美 SVG 名片贴进 README。6 套主题、语言配色、下载 SVG/PNG。">
+  <meta property="og:image" content="https://cuirenzhe666-sys.github.io/repocard/assets/demo-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#070b14">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <header class="site-header container">
+    <a class="brand" href="./" aria-label="RepoCard 首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="bm-g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4f8dfd"/><stop offset="1" stop-color="#7c5cff"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#bm-g)"/>
+        <rect x="11" y="14" width="26" height="20" rx="4.5" fill="none" stroke="#fff" stroke-width="2.4"/>
+        <path d="M16 21h11M16 26h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
+        <path d="M31.5 20.2l1.3 2.6 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="#fff"/>
+      </svg>
+      <span class="brand-name">RepoCard</span>
+      <span class="brand-tag">仓库名片</span>
+    </a>
+    <nav class="header-links" aria-label="主导航">
+      <a href="#generator">生成器</a>
+      <a href="#guide">使用教程</a>
+      <a href="#faq">FAQ</a>
+      <a class="gh-link" href="https://github.com/cuirenzhe666-sys/repocard" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 首屏 -->
+    <section class="hero container">
+      <div class="hero-badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.62 6.12 20.71l1.12-6.55L2.48 9.52l6.58-.96L12 2.6z"/></svg>
+        纯静态 · 零后端 · 数据只发往 api.github.com
+      </div>
+      <h1>把任意 GitHub 仓库<br>变成一张<span class="grad">精美名片</span></h1>
+      <p class="hero-sub">输入仓库地址，即时生成 SVG 名片：6 套主题、跟随语言配色、可选字段，一键下载 SVG / PNG 或复制 Markdown，贴进 README 就能用。</p>
+    </section>
+
+    <!-- 生成器 -->
+    <section id="generator" class="container generator" aria-label="名片生成器">
+      <div class="panel input-panel">
+        <label class="field-label" for="repo-input">GitHub 仓库</label>
+        <div class="input-row">
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <input id="repo-input" type="text" placeholder="owner/repo 或 https://github.com/owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="repo-hint">
+          </div>
+          <button id="generate-btn" class="btn btn-primary" type="button">生成名片</button>
+        </div>
+        <div class="examples" id="repo-hint">
+          <span>试试：</span>
+          <button class="chip" type="button" data-repo="cuirenzhe666-sys/github-hot-rank">cuirenzhe666-sys/github-hot-rank</button>
+          <button class="chip" type="button" data-repo="tailwindlabs/tailwindcss">tailwindlabs/tailwindcss</button>
+          <button class="chip" type="button" data-repo="rust-lang/rust">rust-lang/rust</button>
+        </div>
+        <div class="examples history" id="history-wrap" hidden></div>
+
+        <details class="token-box" id="token-box">
+          <summary>
+            <svg class="key-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.8 12.2L20 3M15 8l3 3M17.5 5.5l3 3"/></svg>
+            <span>使用 GitHub Token（可选）</span>
+            <span class="token-state" id="token-state">未设置</span>
+            <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </summary>
+          <div class="token-body">
+            <p class="hint">Token 只保存在<b>本机浏览器</b>（localStorage），只会发送给 <code>api.github.com</code>，不会进入代码、URL 或仓库。启用后：接口限额从 <b>60 次/小时</b> 提升到 <b>5000 次/小时</b>，还可以生成<b>私有仓库</b>的名片。</p>
+            <div class="token-row">
+              <input id="token-input" type="password" placeholder="ghp_… 或 github_pat_…" autocomplete="off" spellcheck="false" aria-label="GitHub 访问令牌">
+              <button id="token-save" class="btn btn-ghost" type="button">保存</button>
+              <button id="token-clear" class="btn btn-ghost" type="button">清除</button>
+            </div>
+            <p class="hint small">还没有 Token？<a href="https://github.com/settings/tokens/new?description=RepoCard&scopes=repo" target="_blank" rel="noopener">打开 GitHub 新建页面</a>（勾选 <code>repo</code> 即可；只想公开仓库的话，Fine-grained Token 无需任何权限）。</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="workspace">
+        <div class="panel preview-panel">
+          <div class="preview-head">
+            <span class="field-label" style="margin-bottom:0">预览</span>
+            <span class="preview-meta" id="preview-meta">—</span>
+          </div>
+          <div class="card-stage" id="card-stage">
+            <div class="placeholder" id="placeholder"></div>
+            <div class="card-frame" id="card-frame" hidden></div>
+          </div>
+          <div class="actions">
+            <button id="download-svg" class="btn btn-primary" type="button" disabled>下载 SVG</button>
+            <button id="download-png" class="btn" type="button" disabled>下载 PNG（2x）</button>
+            <button id="copy-image" class="btn" type="button" disabled>复制图片</button>
+            <button id="copy-md" class="btn" type="button" disabled>复制 Markdown</button>
+          </div>
+          <div class="md-preview" id="md-preview-wrap" hidden>
+            <div class="md-head"><span>README 片段</span><button id="copy-md2" class="link-btn" type="button">复制</button></div>
+            <code id="md-preview"></code>
+          </div>
+        </div>
+
+        <div class="panel options-panel">
+          <div class="field-label">主题</div>
+          <div class="themes" id="themes" role="radiogroup" aria-label="卡片主题"></div>
+          <div class="opt-title">卡片内容</div>
+          <div class="opt-grid">
+            <label class="switch"><input type="checkbox" id="opt-lang-accent" checked><span class="switch-ui"></span><span>语言颜色作强调色</span></label>
+            <label class="switch"><input type="checkbox" id="opt-desc" checked><span class="switch-ui"></span><span>简介</span></label>
+            <label class="switch"><input type="checkbox" id="opt-topics" checked><span class="switch-ui"></span><span>Topics</span></label>
+          </div>
+          <div class="opt-grid" style="margin-top:8px">
+            <label class="switch"><input type="checkbox" id="opt-stars" checked><span class="switch-ui"></span><span>Stars</span></label>
+            <label class="switch"><input type="checkbox" id="opt-forks" checked><span class="switch-ui"></span><span>Forks</span></label>
+            <label class="switch"><input type="checkbox" id="opt-issues" checked><span class="switch-ui"></span><span>Issues</span></label>
+            <label class="switch"><input type="checkbox" id="opt-license" checked><span class="switch-ui"></span><span>许可证</span></label>
+            <label class="switch"><input type="checkbox" id="opt-updated" checked><span class="switch-ui"></span><span>更新时间</span></label>
+          </div>
+          <p class="hint small" style="margin-top:14px">所有选项会记在本机，并同步到网址里——把浏览器地址复制给别人，对方打开看到的是一样的名片。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 教程 -->
+    <section id="guide" class="container section">
+      <h2>三步贴进 README</h2>
+      <ol class="steps">
+        <li>
+          <h3>生成并下载</h3>
+          <p>输入仓库地址，挑一个主题和要显示的字段，点 <b>下载 SVG</b>（矢量、体积小）或 <b>下载 PNG（2x）</b>。</p>
+        </li>
+        <li>
+          <h3>把文件放进仓库</h3>
+          <p>把下载得到的 <code>card.svg</code> 放到仓库根目录或任意目录（例如 <code>docs/</code>）并提交。</p>
+          <span class="sample">./card.svg</span>
+        </li>
+        <li>
+          <h3>在 README 里引用</h3>
+          <p>点「复制 Markdown」把片段粘到 README 合适的位置；如果文件放在别的目录，改一下路径即可。</p>
+          <span class="sample">![owner/repo 仓库名片](./card.svg)</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container section">
+      <h2>常见问题</h2>
+      <div class="faq">
+        <details>
+          <summary>为什么有时提示「触发 GitHub 匿名限流」？</summary>
+          <p>GitHub 公开 API 未登录时每个 IP 每小时只有 60 次请求。展开上方「使用 GitHub Token」填一个令牌即可提升到 5000 次/小时。Token 只保存在本机浏览器的 localStorage 里，只会发往 api.github.com，不会写进网址、代码或仓库。</p>
+        </details>
+        <details>
+          <summary>能生成私有仓库的名片吗？</summary>
+          <p>可以。填一个对该私有仓库有 <code>repo</code> 权限的 Token 就能读取并生成。注意：名片一旦贴进公开仓库，卡片上的内容（仓库名、简介、星数等）也会随之公开。</p>
+        </details>
+        <details>
+          <summary>我的数据会去哪里？</summary>
+          <p>这是一个纯静态页面，没有任何后端。仓库信息来自 GitHub 公开 API；主题、开关、最近记录和 Token 都存在你浏览器本地；网址里只会带仓库名、主题等非敏感参数，方便分享。</p>
+        </details>
+        <details>
+          <summary>为什么贴进 README 后图片没更新？</summary>
+          <p>GitHub 会通过 camo 缓存 README 里的图片，更新 card.svg 后可能需要等一段时间缓存刷新。也可以改个文件名（例如 <code>card-v2.svg</code>）强制刷新。</p>
+        </details>
+        <details>
+          <summary>支持哪些仓库地址格式？</summary>
+          <p><code>owner/repo</code>、<code>https://github.com/owner/repo</code>、<code>github.com/owner/repo/tree/main</code>、<code>git@github.com:owner/repo.git</code> 都可以，会自动解析。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>RepoCard · 用 ♥ 与 ★ 制作 · 数据来自 GitHub API</span>
+    <span>
+      <a href="https://github.com/cuirenzhe666-sys/repocard" target="_blank" rel="noopener">GitHub 仓库</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/cuirenzhe666-sys/repocard/issues" target="_blank" rel="noopener">问题反馈</a>
+    </span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
